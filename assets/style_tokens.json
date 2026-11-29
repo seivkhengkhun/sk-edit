@@ -1,0 +1,374 @@
+{
+  "_about": "SK-EDIT machine-readable style tokens. Numbers marked 'measured' come from the 20-video reference analysis (see reference/style-dna.md). Everything else is a derived production default. Scripts read this file; genre overrides live in genre_profiles.",
+  "canvas": {
+    "vertical": {
+      "w": 1080,
+      "h": 1920,
+      "fps": 30
+    },
+    "horizontal": {
+      "w": 1920,
+      "h": 1080,
+      "fps": 30
+    },
+    "square": {
+      "w": 1080,
+      "h": 1080,
+      "fps": 30
+    },
+    "safe_zone_vertical": {
+      "top_pct": 0.08,
+      "bottom_pct": 0.2,
+      "right_pct": 0.12,
+      "left_pct": 0.05,
+      "_note": "measured: on-screen text density falls to its minimum in the bottom 20% of frame; platform UI covers right rail + bottom"
+    }
+  },
+  "pacing": {
+    "visual_event_interval_s": {
+      "median": 0.42,
+      "p10": 0.23,
+      "p90": 0.65,
+      "_src": "measured"
+    },
+    "visual_events_per_s": {
+      "median": 1.6,
+      "p10": 0.83,
+      "p90": 2.34,
+      "_src": "measured"
+    },
+    "first_visual_event_s": {
+      "median": 0.38,
+      "p90": 1.08,
+      "_src": "measured"
+    },
+    "hard_cut_avg_shot_s": {
+      "median": 2.65,
+      "p10": 1.7,
+      "p90": 8.8,
+      "_src": "measured"
+    },
+    "first_hard_cut_s": {
+      "median": 2.4,
+      "_src": "measured"
+    },
+    "max_static_s": 1.2,
+    "duration_s": {
+      "median": 16.6,
+      "p10": 10.0,
+      "p90": 29.0,
+      "_src": "measured"
+    },
+    "dead_air_allowed": false
+  },
+  "zoom": {
+    "punch_in_scale": [
+      1.12,
+      1.25
+    ],
+    "slow_push_per_s": 0.025,
+    "mrbeast_cycle": {
+      "from": 1.0,
+      "to": 1.05,
+      "every_s": [
+        2,
+        3
+      ],
+      "_src": "observed: creator's own tutorial shows keyframes 100%->105% every 2-3 s"
+    },
+    "push_frame_fraction": {
+      "median": 0.143,
+      "_src": "measured: share of frames with sustained scale-up"
+    }
+  },
+  "color": {
+    "luma_L_mean": {
+      "median": 39.5,
+      "p10": 32.7,
+      "p90": 54.5,
+      "_src": "measured (CIELAB L 0-100)"
+    },
+    "saturation_mean": {
+      "median": 0.315,
+      "p10": 0.2,
+      "p90": 0.52,
+      "_src": "measured (HSV S 0-1)"
+    },
+    "warmth_R_minus_B": {
+      "median": 18.6,
+      "p10": 13.8,
+      "p90": 33.4,
+      "_src": "measured (8-bit channel means)"
+    },
+    "contrast_gray_std": {
+      "median": 64.8,
+      "_src": "measured"
+    },
+    "luts": {
+      "default": "sk_warm.cube",
+      "clean": "sk_clean.cube",
+      "night": "sk_night.cube"
+    }
+  },
+  "palette": {
+    "caption_white": "#FFFFFF",
+    "caption_stroke": "#000000",
+    "highlight_yellow": "#FFD400",
+    "alert_red": "#FF2A2A",
+    "accent_purple": "#8B5CF6",
+    "accent_purple_glow": "#A78BFA",
+    "ui_panel_dark": "#0B0B12",
+    "title_box_bg": "#FFFFFF",
+    "title_box_text": "#000000"
+  },
+  "typography": {
+    "khmer_font": "Kantumruy Pro",
+    "khmer_font_heavy": "Noto Sans Khmer Black",
+    "latin_font": "Montserrat Black",
+    "latin_font_italic": "Montserrat Black Italic",
+    "caption_size_px_1080w": 96,
+    "hook_size_px_1080w": 118,
+    "stroke_px": 7,
+    "shadow_px": 4,
+    "words_per_caption": [
+      1,
+      4
+    ],
+    "caption_y_pct_talking_head": 0.6,
+    "caption_y_pct_split_seam": 0.5,
+    "title_y_pct": 0.12,
+    "_size_note": "measured from contact sheets: reference caption glyph height ~85-100 px on a 1080-wide frame; one-word captions span 25-60% of width"
+  },
+  "audio": {
+    "integrated_lufs": {
+      "median": -12.55,
+      "p10": -14.5,
+      "p90": -11.0,
+      "_src": "measured"
+    },
+    "true_peak_dbtp_target": -1.0,
+    "true_peak_measured_median": 0.35,
+    "lra_lu": {
+      "median": 2.05,
+      "_src": "measured: heavily compressed"
+    },
+    "silences_over_250ms_below_-40dB": 0,
+    "music_under_voice_db": [
+      -18,
+      -24
+    ],
+    "export_target_lufs": -13.0
+  },
+  "genre_profiles": {
+    "sk_signature": {
+      "event_interval_s": [
+        0.35,
+        0.6
+      ],
+      "lut": "sk_warm.cube",
+      "captions": "word",
+      "punch_ins": "high",
+      "sfx": "high",
+      "lufs": -13,
+      "layouts": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ]
+    },
+    "shorts_reels": {
+      "event_interval_s": [
+        0.35,
+        0.6
+      ],
+      "lut": "sk_warm.cube",
+      "captions": "word",
+      "punch_ins": "high",
+      "sfx": "high",
+      "lufs": -13,
+      "layouts": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ]
+    },
+    "explainer": {
+      "event_interval_s": [
+        0.45,
+        0.8
+      ],
+      "lut": "sk_warm.cube",
+      "captions": "chunk",
+      "punch_ins": "medium",
+      "sfx": "medium",
+      "lufs": -14,
+      "layouts": [
+        "A",
+        "B",
+        "C",
+        "F",
+        "H"
+      ]
+    },
+    "educational": {
+      "event_interval_s": [
+        0.5,
+        1.0
+      ],
+      "lut": "sk_clean.cube",
+      "captions": "chunk",
+      "punch_ins": "medium",
+      "sfx": "low",
+      "lufs": -14,
+      "layouts": [
+        "A",
+        "B",
+        "C",
+        "F",
+        "H"
+      ]
+    },
+    "advertisement": {
+      "event_interval_s": [
+        0.3,
+        0.55
+      ],
+      "lut": "sk_warm.cube",
+      "captions": "word",
+      "punch_ins": "high",
+      "sfx": "high",
+      "lufs": -12,
+      "layouts": [
+        "A",
+        "B",
+        "D",
+        "E",
+        "G"
+      ]
+    },
+    "product_showcase": {
+      "event_interval_s": [
+        0.4,
+        0.8
+      ],
+      "lut": "sk_clean.cube",
+      "captions": "chunk",
+      "punch_ins": "medium",
+      "sfx": "medium",
+      "lufs": -13,
+      "layouts": [
+        "B",
+        "C",
+        "D",
+        "G",
+        "H"
+      ]
+    },
+    "business": {
+      "event_interval_s": [
+        0.6,
+        1.2
+      ],
+      "lut": "sk_clean.cube",
+      "captions": "chunk",
+      "punch_ins": "low",
+      "sfx": "low",
+      "lufs": -14,
+      "layouts": [
+        "A",
+        "C",
+        "F",
+        "H"
+      ]
+    },
+    "interview": {
+      "event_interval_s": [
+        0.8,
+        1.6
+      ],
+      "lut": "sk_clean.cube",
+      "captions": "line",
+      "punch_ins": "low",
+      "sfx": "minimal",
+      "lufs": -14,
+      "layouts": [
+        "A",
+        "C",
+        "F"
+      ]
+    },
+    "news": {
+      "event_interval_s": [
+        0.8,
+        1.5
+      ],
+      "lut": "sk_clean.cube",
+      "captions": "line",
+      "punch_ins": "minimal",
+      "sfx": "minimal",
+      "lufs": -14,
+      "layouts": [
+        "A",
+        "B",
+        "C",
+        "H"
+      ]
+    },
+    "documentary": {
+      "event_interval_s": [
+        1.0,
+        3.0
+      ],
+      "lut": "sk_clean.cube",
+      "captions": "line",
+      "punch_ins": "minimal",
+      "sfx": "designed",
+      "lufs": -16,
+      "layouts": [
+        "A",
+        "B",
+        "H"
+      ]
+    },
+    "investigative": {
+      "event_interval_s": [
+        0.8,
+        2.0
+      ],
+      "lut": "sk_night.cube",
+      "captions": "line",
+      "punch_ins": "low",
+      "sfx": "designed",
+      "lufs": -15,
+      "layouts": [
+        "A",
+        "B",
+        "C",
+        "F",
+        "H"
+      ]
+    },
+    "cinematic": {
+      "event_interval_s": [
+        1.5,
+        4.0
+      ],
+      "lut": "sk_clean.cube",
+      "captions": "none_or_line",
+      "punch_ins": "none",
+      "sfx": "designed",
+      "lufs": -16,
+      "layouts": [
+        "H"
+      ]
+    }
+  }
+}

@@ -1,0 +1,214 @@
+{
+ "id": "01_km_shorts_tips",
+ "genre": "sk_signature",
+ "canvas": "vertical",
+ "brief": "Khmer TikTok/Reels: 3 editing mistakes that kill views. Single talking-head take + generic B-roll.",
+ "hook": {
+  "type": "mistake",
+  "text": "កំហុស ~៣~ ដែលធ្វើឲ្យ Views តិច",
+  "until_s": 2.4,
+  "style": "hook"
+ },
+ "grade": {
+  "lut": "sk_warm",
+  "mix": 0.6,
+  "apply_to": [
+   "host",
+   "br1",
+   "br2",
+   "br3",
+   "br4"
+  ]
+ },
+ "segments": [
+  {
+   "id": "S1",
+   "start": 0.0,
+   "end": 2.4,
+   "beat": "hook",
+   "layout": "A",
+   "source": "host",
+   "in": 0.0,
+   "zoom": "0:1.2,1.2:1.0",
+   "text": "ឈប់ ធ្វើ ~កំហុស~ ទាំង *៣* នេះ!",
+   "overlays": [
+    {
+     "type": "sticker",
+     "asset": "x_red.png",
+     "at": 1.3,
+     "until": 2.3,
+     "x": 0.78,
+     "y": 0.22,
+     "w": 0.2
+    }
+   ],
+   "note": "Hook on frame 0: hook title + punch-in jump at 1.2 s + red X = 'mistake' framing within 1.3 s"
+  },
+  {
+   "id": "S2",
+   "start": 2.4,
+   "end": 5.4,
+   "beat": "point 1",
+   "layout": "B",
+   "source": "host",
+   "in": 2.4,
+   "text": "*1.* Hook យឺត ពេក អ្នកមើល រំលង ក្នុង *៣ វិនាទី*",
+   "overlays": [
+    {
+     "type": "split",
+     "top": "br1",
+     "feather": 80
+    }
+   ],
+   "note": "Split: the viewer sees the 'slow intro' footage while the host explains; caption on the seam"
+  },
+  {
+   "id": "S3",
+   "start": 5.4,
+   "end": 8.0,
+   "beat": "point 1 proof",
+   "layout": "C",
+   "source": "host",
+   "in": 5.4,
+   "zoom": "0:1.0,1.3:1.15",
+   "text": "ចាប់ផ្តើម ជាមួយ លទ្ធផល មិនមែន ការណែនាំ",
+   "overlays": [
+    {
+     "type": "pip",
+     "card": "br2",
+     "at": 0.25,
+     "until": 2.5,
+     "slot": "tl",
+     "w": 0.4
+    },
+    {
+     "type": "pip",
+     "card": "br3",
+     "at": 0.9,
+     "until": 2.5,
+     "slot": "tl2",
+     "w": 0.4
+    }
+   ],
+   "note": "Two PiP cards stack left->right as 'result' examples; punch-in on the payoff phrase"
+  },
+  {
+   "id": "S4",
+   "start": 8.0,
+   "end": 11.0,
+   "beat": "point 2",
+   "layout": "F",
+   "source": "host",
+   "in": 8.0,
+   "text": "*2.* គ្មាន Sound effect អ្នកមើល ~ធុញ~",
+   "overlays": [
+    {
+     "type": "split",
+     "top": "mg:bars",
+     "feather": 60
+    }
+   ],
+   "mg": [],
+   "note": "Dark UI panel: retention bars drop -> visual proof of 'bored viewers'",
+   "_mg_args": "bars"
+  },
+  {
+   "id": "S5",
+   "start": 11.0,
+   "end": 14.5,
+   "beat": "point 3",
+   "layout": "A",
+   "source": "host",
+   "in": 11.0,
+   "zoom": "0:1.0,1.6:1.22",
+   "text": "*3.* អក្សរ តូច ពេក មើល មិន ឃើញ លើ ទូរស័ព្ទ",
+   "overlays": [
+    {
+     "type": "sticker",
+     "asset": "arrow_red.png",
+     "at": 0.4,
+     "until": 2.0,
+     "x": 0.68,
+     "y": 0.56,
+     "w": 0.18
+    }
+   ],
+   "note": "Flash marks the new point; arrow points at the caption line itself (meta joke on 'small text'); punch-in"
+  },
+  {
+   "id": "S6",
+   "start": 14.5,
+   "end": 17.3,
+   "beat": "fix montage",
+   "layout": "G",
+   "source": "host",
+   "in": 14.5,
+   "text": "ធ្វើ អក្សរ ធំ ពណ៌ *លឿង* លើ ពាក្យ សំខាន់",
+   "overlays": [
+    {
+     "type": "fullbroll",
+     "broll": "br4"
+    }
+   ],
+   "note": "Full B-roll while the fix is described; captions carry the message"
+  },
+  {
+   "id": "S7",
+   "start": 17.3,
+   "end": 19.8,
+   "beat": "CTA",
+   "layout": "A",
+   "source": "host",
+   "in": 17.3,
+   "zoom": "0:1.22,1.0:1.0",
+   "text": "Follow ដើម្បី មើល Part *2!*",
+   "note": "CTA while talking, punch-out; no outro card"
+  }
+ ],
+ "flashes": [
+  10.95
+ ],
+ "captions": {
+  "mode": "word",
+  "pos": "th"
+ },
+ "audio": {
+  "music": "sc/bed.wav",
+  "music_db": -22,
+  "duck": true,
+  "lufs": -13,
+  "auto_pop_every": 2,
+  "sfx": [
+   {
+    "t": 1.2,
+    "sfx": "hit",
+    "db": -9
+   },
+   {
+    "t": 1.3,
+    "sfx": "buzz",
+    "db": -15
+   },
+   {
+    "t": 2.4,
+    "sfx": "whoosh",
+    "db": -13
+   },
+   {
+    "t": 10.85,
+    "sfx": "flash",
+    "db": -12
+   },
+   {
+    "t": 11.4,
+    "sfx": "pop",
+    "db": -11
+   },
+   {
+    "t": 17.3,
+    "sfx": "hit",
+    "db": -10
+   }
+  ]
+ }
+}
