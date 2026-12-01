@@ -23,6 +23,28 @@ Evidence and measurements: [reference/style-dna.md](reference/style-dna.md).
 
 These are defaults for short-form. **Genre decides intensity**. Read the genre matrix before every project.
 
+## SK house pipeline (default for SK's talking-head ads/posts)
+For SK's own clips (single talking-head take, usually iPhone HDR, with proof screenshots, for a Facebook post or ad), use
+**[reference/pro-workflow.md](reference/pro-workflow.md)** with `scripts/pro/`. The pipeline:
+- keep the original colour (avconvert) and add light skin smoothing;
+- get the Khmer transcript from KiriTTS;
+- cut mistakes, fillers and pauses;
+- add Google Sans/Kantumruy captions with gradient keywords, and time the proof cutaways to the spoken words;
+- use motion-blur and zoom-through transitions and the designed sound effects;
+- master with an oversampled limiter and aac_at;
+- deliver `final/` with the video and `ad_caption.txt`.
+It overrides the generic defaults below (sk_warm grade, neon panels, bouncy pops, red arrows, white flash, bundled synth sound effects).
+
+## Ads: v2 performance standard (overrides the house defaults for any ad)
+For any **ad**, follow **[reference/pro-workflow-v2.md](reference/pro-workflow-v2.md)** and the runnable example in `scripts/pro/ad_v2/`. It covers:
+- layout rotation (speaker / split-screen B-roll / full-frame graphs);
+- Google Sans Flex kinetic type, stock B-roll and two-sided designed transitions, each with its own sound (`assets/sfx_pro2`);
+- short 1–2-word captions in a morphing box with yellow keyword highlights;
+- a ducked KiriTTS music bed and pause tightening;
+- brand-word removal.
+
+SK rejected template cards, gradient badges and the same whoosh on every cut.
+
 ## Workflow (follow in order)
 
 ### 1. Brief → classify
@@ -80,6 +102,11 @@ python3 $SK/scripts/qc.py final.mp4 --genre shorts_reels --ass cap.ass --sheet s
 Then **open sheet.jpg and look**. Check caption accuracy, zone overlaps, overlay timing and skin tone. Fix FAILs. Justify or fix WARNs.
 Report results honestly, including what you could not verify (e.g. no audio monitoring).
 
+### 7. Ad post text (advertisement profile) ([reference/ad-copy.md](reference/ad-copy.md))
+For every ad, write the post caption (proof hook → CTA + link in the first lines → pain → offer → risk reversal → CTA),
+plus a headline, a description and a short A/B variant. Save it as `ad_caption.txt` next to the final video. Use real numbers only,
+match the video's spoken CTA, and put placeholders for links.
+
 ## Adaptive rules (never copy blindly)
 - **Credibility budget:** news, investigative, medical, finance, grief → no memes, no red X on people, no comedic SFX,
   line captions, `sk_clean`/`sk_night`, sources and dates on screen.
@@ -111,12 +138,19 @@ Report results honestly, including what you could not verify (e.g. no audio moni
 | `reference/color-sound.md` | LUTs, grading order, mix chain, SFX map, music rules |
 | `reference/genre-adaptation.md` | decision procedure + matrix for 12 genres, horizontal/square |
 | `reference/production-qc.md` | pipeline, timeline.json schema, QC checklist |
+| `reference/pro-workflow-v2.md` | **ads standard**: layouts, kinetic type, B-roll, transitions + SFX, caption box, music bed, lessons |
+| `reference/pro-workflow.md` | SK house pipeline: HDR→SDR, KiriTTS transcript, cut plan, pro captions/cards/transitions, mastering, deliverables |
+| `scripts/pro/` | `prep.py` (sdr/kiri/pauses/cuts/base), `pro_lib.py`, `pro_template.py` (worked example), `master.py`, `sfx_design.py` |
+| `scripts/pro/ad_v2/` | runnable ad example: proj2 (type/captions), proj3 (layouts/B-roll/graphs), proj4 (transitions, caption box), tighten, build_base, master2 (music duck) |
+| `assets/sfx_pro2/` | 18 transition/reveal SFX from `scripts/pro/sfx_design2.py` |
+| `assets/sfx_pro/` | designed sound effects: impact, riser, whoosh, whoosh_out, swish, pop, tick, ding |
+| `reference/ad-copy.md` | ad post text structure, rules and template (Khmer-first, proof hook, link above the fold) |
 | `reference/test-scenarios.md` | 5 worked, tested example plans (Shorts tip, ad, explainer, interview, investigative doc) |
 | `assets/style_tokens.json` | machine-readable tokens + per-genre profiles (scripts read this) |
 | `assets/luts/` | `sk_warm.cube`, `sk_clean.cube`, `sk_night.cube` |
 | `assets/sfx/` | pop, click, whoosh, hit, riser, ding, buzz, flash, tick (48 kHz, synthesised) |
 | `assets/overlays/` | arrow/circle/X/check PNGs, card masks, split feather mask, vignette, safe-zone guide |
-| `assets/fonts/` | Kantumruy Pro Bold, Noto Sans Khmer Black, Montserrat Black (+Italic), OFL licences |
+| `assets/fonts/` | Kantumruy Pro Bold, Noto Sans Khmer Black, Montserrat Black (+Italic), Google Sans Flex (Latin only), OFL licences |
 | `assets/templates/` | `timeline_template.json` (blank schema), `example_km_shorts_timeline.json` (tested plan) |
 | `scripts/sk_fx.py` | ffmpeg ops: conform trim zoom split pip sticker flash xfade grade burn overlay concat mix still |
 | `scripts/captions.py` | word/chunk/line captions → .ass with pop animation, highlight markup, SFX cues |
